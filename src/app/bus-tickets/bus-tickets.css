@@ -1,0 +1,632 @@
+
+.bus-page {
+  color: #292524;
+  background: #fffbf5;
+  overflow: clip;
+}
+
+.bus-page-hero {
+  padding: 76px 22px;
+  background: #fff1e4;
+  border-bottom: 1px solid #f5dfca;
+}
+
+.bus-page-hero-inner {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 64px;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.bus-page-copy {
+  max-width: 650px;
+}
+
+.bus-page-eyebrow {
+  display: inline-block;
+  margin-bottom: 13px;
+  color: #9a3412;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  line-height: 1.6;
+}
+
+.bus-page-copy h1 {
+  margin: 0 0 22px;
+  font-size: clamp(38px, 5.2vw, 62px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -2px;
+}
+
+.bus-page-copy h1 span {
+  color: #9a3412;
+}
+
+.bus-page-copy > p {
+  max-width: 550px;
+  margin: 0;
+  color: #78716c;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.bus-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 29px;
+}
+
+.bus-page-btn,
+.bus-page-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 49px;
+  padding: 14px 21px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.bus-page-btn {
+  color: #fff;
+  background: #9a3412;
+}
+
+.bus-page-btn:hover {
+  background: #d97706;
+}
+
+.bus-page-secondary-btn {
+  color: #9a3412;
+  background: #fffbf5;
+  border-color: #fed7aa;
+}
+
+.bus-page-secondary-btn:hover {
+  background: #fff;
+  border-color: #d97706;
+}
+
+.bus-page-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-top: 26px;
+  color: #57534e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bus-page-trust span::first-letter {
+  color: #9a3412;
+}
+
+.bus-hero-card {
+  padding: 29px;
+  background: #fff;
+  border: 1px solid #f0e0d1;
+  border-radius: 19px;
+  box-shadow: 0 15px 40px rgba(87, 46, 23, 0.07);
+}
+
+.bus-hero-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #f0e7df;
+}
+
+.bus-hero-card-label {
+  color: #78716c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.bus-hero-badge {
+  padding: 7px 9px;
+  color: #9a3412;
+  background: #fff0df;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.bus-journey-point {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 25px;
+}
+
+.bus-journey-dot {
+  flex: 0 0 13px;
+  width: 13px;
+  height: 13px;
+  background: #9a3412;
+  border: 3px solid #ffdfbf;
+  border-radius: 50%;
+}
+
+.bus-journey-dot-end {
+  background: #d97706;
+  border-color: #ffebc9;
+}
+
+.bus-journey-point small {
+  color: #a8a29e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.bus-journey-point h2 {
+  margin: 5px 0 0;
+  font-size: 24px;
+  letter-spacing: -0.5px;
+}
+
+.bus-journey-line {
+  position: relative;
+  height: 44px;
+  margin-left: 6px;
+  padding: 12px 0 12px 26px;
+  border-left: 2px dashed #e7c2a4;
+}
+
+.bus-journey-line span {
+  color: #78716c;
+  font-size: 12px;
+}
+
+.bus-hero-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 27px;
+  padding-top: 20px;
+  color: #9a3412;
+  border-top: 1px solid #f0e7df;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.bus-page-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 29px 20px;
+  border-bottom: 1px solid #eee4da;
+}
+
+.bus-page-highlights > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 12px;
+  text-align: center;
+}
+
+.bus-page-highlights > div + div {
+  border-left: 1px solid #eadfd5;
+}
+
+.bus-page-highlights strong {
+  color: #9a3412;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.bus-page-highlights span {
+  color: #78716c;
+  font-size: 12px;
+}
+
+.bus-page-routes,
+.bus-page-how,
+.bus-page-faq {
+  padding: 76px 22px;
+}
+
+.bus-page-section-heading {
+  max-width: 700px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+.bus-page-section-heading h2 {
+  margin: 0 0 13px;
+  font-size: clamp(27px, 4vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.bus-page-section-heading > p {
+  max-width: 620px;
+  margin: 0 auto;
+  color: #78716c;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.bus-page-route-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.bus-page-route-card {
+  min-width: 0;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #f0e4d8;
+  border-radius: 15px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.bus-page-route-card:hover {
+  border-color: #d97706;
+  transform: translateY(-3px);
+}
+
+.bus-page-route-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.bus-page-route-number {
+  color: #d6c6b7;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.bus-page-route-icon {
+  display: grid;
+  width: 47px;
+  height: 47px;
+  place-items: center;
+  color: #9a3412;
+  background: #fff0df;
+  border-radius: 12px;
+}
+
+.bus-page-route-state {
+  color: #9a3412;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+}
+
+.bus-page-route-card h3 {
+  margin: 7px 0 9px;
+  font-size: 23px;
+  letter-spacing: -0.5px;
+}
+
+.bus-page-route-card > p {
+  min-height: 47px;
+  margin: 0;
+  color: #78716c;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.bus-page-route-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 21px;
+  padding-top: 17px;
+  color: #9a3412;
+  border-top: 1px solid #f0e7df;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.bus-page-route-link:hover,
+.bus-hero-card-link:hover {
+  color: #d97706;
+}
+
+.bus-page-other-route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  max-width: 1160px;
+  margin: 32px auto 0;
+  padding: 28px;
+  background: #fff1e4;
+  border: 1px solid #fed7aa;
+  border-radius: 15px;
+}
+
+.bus-page-other-route h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.bus-page-other-route p {
+  max-width: 610px;
+  margin: 0;
+  color: #78716c;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.bus-page-how {
+  background: #fff6ec;
+  border-top: 1px solid #f5e6d6;
+  border-bottom: 1px solid #f5e6d6;
+}
+
+.bus-page-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.bus-page-steps article {
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #f0e4d8;
+  border-radius: 13px;
+}
+
+.bus-page-steps article > span {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  color: #9a3412;
+  background: #fff0df;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.bus-page-steps h3 {
+  margin: 18px 0 9px;
+  font-size: 17px;
+}
+
+.bus-page-steps p {
+  margin: 0;
+  color: #78716c;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.bus-page-faq-list {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.bus-page-faq-list details {
+  padding: 21px 0;
+  border-bottom: 1px solid #eadfd5;
+}
+
+.bus-page-faq-list summary {
+  position: relative;
+  padding-right: 30px;
+  color: #292524;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  cursor: pointer;
+  list-style: none;
+}
+
+.bus-page-faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.bus-page-faq-list summary::after {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  color: #9a3412;
+  content: '+';
+  font-size: 22px;
+  line-height: 1;
+}
+
+.bus-page-faq-list details[open] summary::after {
+  content: '−';
+}
+
+.bus-page-faq-list details > p {
+  margin: 14px 0 0;
+  color: #78716c;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.bus-page-cta {
+  padding: 65px 22px;
+  color: #fff;
+  background: #9a3412;
+  text-align: center;
+}
+
+.bus-page-cta .bus-page-eyebrow {
+  color: #ffdfbf;
+}
+
+.bus-page-cta h2 {
+  margin: 0 0 14px;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+.bus-page-cta > p {
+  max-width: 580px;
+  margin: 0 auto;
+  color: #ffeadb;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.bus-page-btn-light {
+  margin-top: 25px;
+  color: #9a3412;
+  background: #fffbf5;
+}
+
+.bus-page-btn-light:hover {
+  color: #fff;
+  background: #d97706;
+}
+
+@media (max-width: 900px) {
+  .bus-page-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 38px;
+    max-width: 680px;
+  }
+
+  .bus-hero-card {
+    max-width: 560px;
+  }
+
+  .bus-page-route-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .bus-page-hero {
+    padding: 52px 17px;
+  }
+
+  .bus-page-copy h1 {
+    font-size: clamp(37px, 10vw, 48px);
+    letter-spacing: -1.5px;
+  }
+
+  .bus-page-copy > p {
+    font-size: 14px;
+  }
+
+  .bus-page-actions {
+    flex-direction: column;
+  }
+
+  .bus-page-actions > a {
+    width: 100%;
+  }
+
+  .bus-page-trust {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .bus-hero-card {
+    padding: 22px;
+  }
+
+  .bus-journey-point h2 {
+    font-size: 21px;
+  }
+
+  .bus-page-highlights {
+    padding: 23px 8px;
+  }
+
+  .bus-page-highlights > div {
+    padding: 4px 6px;
+  }
+
+  .bus-page-highlights strong {
+    font-size: 20px;
+  }
+
+  .bus-page-highlights span {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .bus-page-routes,
+  .bus-page-how,
+  .bus-page-faq {
+    padding: 53px 16px;
+  }
+
+  .bus-page-section-heading {
+    margin-bottom: 28px;
+  }
+
+  .bus-page-route-grid,
+  .bus-page-steps {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .bus-page-route-card {
+    padding: 21px;
+  }
+
+  .bus-page-route-card > p {
+    min-height: 0;
+  }
+
+  .bus-page-other-route {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 22px;
+  }
+
+  .bus-page-other-route .bus-page-btn {
+    width: 100%;
+  }
+
+  .bus-page-cta {
+    padding: 52px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bus-page-route-card,
+  .bus-page-btn,
+  .bus-page-secondary-btn {
+    transition: none;
+  }
+
+  .bus-page-route-card:hover {
+    transform: none;
+  }
+}

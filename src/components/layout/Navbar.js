@@ -130,6 +130,18 @@ export default function Navbar() {
               Destinations
             </Link>
           </li>
+          <li>
+            <Link
+              href="/bus-tickets"
+              className={
+                pathname.startsWith('/bus-tickets')
+                  ? 'nav-active'
+                  : ''
+              }
+            >
+              Bus Tickets
+            </Link>
+          </li>
 
           <li>
             <Link
@@ -255,6 +267,18 @@ export default function Navbar() {
         >
           Destinations
         </Link>
+
+                  <Link
+              href="/bus-tickets"
+              className={
+                pathname.startsWith('/bus-tickets')
+                  ? 'mobile-active'
+                  : ''
+              }
+               onClick={()=>setMenuOpen(false)}
+            >
+              Bus Tickets
+            </Link>
 
           <Link
             href="/about"
