@@ -29,7 +29,7 @@ const pathname = usePathname()
       <div className="mobile-topbar">
 
         <h2>
-          Travel<span>Go</span>
+          Hill<span>Tourism</span>
         </h2>
 
         <button
@@ -62,7 +62,7 @@ const pathname = usePathname()
 
         <h2 className="desktop-logo">
 
-          Travel<span>Go</span>
+          Hill<span>Tourism</span>
 
         </h2>
         <nav>
@@ -91,6 +91,11 @@ const pathname = usePathname()
             <FaPlus />
             Add Tour
           </Link>
+          <Link href="/admin/add-bus-route" className={ pathname === '/admin/add-tour' ? 'active' : ''}>
+            <FaPlus />
+            Add Bus Route
+          </Link>
+
 
           <Link href="/admin/add-destination" className={ pathname === '/admin/add-destination' ? 'active' : ''}>
             <FaMapMarkedAlt />
