@@ -19,12 +19,10 @@ import { useEffect, useRef, useState } from 'react'
 
 const services = [
   { label: 'Hotel Booking', icon: FaHotel },
-  { label: 'Package Tours', icon: FaSuitcaseRolling },
-  { label: 'Flight Tickets', icon: FaPlane },
+  { label: 'Package Tours', icon: FaSuitcaseRolling, href: '/tours' },
   { label: 'Car Rental', icon: FaCar },
-  { label: 'Bus Tickets', icon: FaBus }
+  { label: 'Bus Tickets', icon: FaBus, href: '/bus-tickets' }
 ]
-
 export default function Hero() {
   const router = useRouter()
 
@@ -122,14 +120,30 @@ export default function Hero() {
               with Hill Tourism.
             </p>
 
-            <div className="hero-services">
-              {services.map(({ label, icon: Icon }) => (
-                <div className="hero-service" key={label}>
+          <div className="hero-services">
+            {services.map(({ label, icon: Icon, href }) => {
+              const content = (
+                <>
                   <Icon aria-hidden="true" />
                   <span>{label}</span>
+                </>
+              )
+
+              return href ? (
+                <Link
+                  href={href}
+                  className="hero-service"
+                  key={label}
+                >
+                  {content}
+                </Link>
+              ) : (
+                <div className="hero-service" key={label}>
+                  {content}
                 </div>
-              ))}
-            </div>
+              )
+            })}
+          </div>
 
             <form className="hero-search-wrapper" ref={searchRef} onSubmit={handleSearch}>
               <div className="hero-search">

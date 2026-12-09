@@ -518,7 +518,7 @@ isolation: isolate;
   }
 
   .hero-service:last-child {
-    grid-column: 1 / -1;
+      grid-column: auto;
   }
 
   .hero-search-wrapper {
@@ -1095,4 +1095,13 @@ isolation: isolate;
     font-size:14px;
   }
 
+}
+.hero-services a.hero-service {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hero-services a.hero-service:focus-visible {
+  outline: 2px solid #ffb15c;
+  outline-offset: 3px;
 }
