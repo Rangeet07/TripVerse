@@ -81,7 +81,7 @@ export default async function TourDetailsPage({
                 <span>
                   Price:
                   {' '}
-                  ${tour.price}
+                  ₹{tour.price}
                 </span>
 
               </div>
