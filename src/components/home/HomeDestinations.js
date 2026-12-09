@@ -101,7 +101,9 @@ destinations?.slice(1) || []
               </div>
               <div>
 
-                <span>
+                <span     style={{
+                background:'#ffffff',
+              }}>
                   Featured Destination
                 </span>
 
