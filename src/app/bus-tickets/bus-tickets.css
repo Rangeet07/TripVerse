@@ -511,6 +511,29 @@
   color: #fff;
   background: #d97706;
 }
+.bus-destination-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.bus-destination-title-link:hover {
+  color: #9a3412;
+}
+
+.bus-destination-details-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  color: #9a3412;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.bus-destination-details-link:hover {
+  color: #d97706;
+}
 
 @media (max-width: 900px) {
   .bus-page-hero-inner {

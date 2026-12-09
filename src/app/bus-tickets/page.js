@@ -5,16 +5,18 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 
 const destinations = [
-  {
-    name: 'Kolkata',
-    state: 'West Bengal',
-    description: 'Bus travel to the capital city and surrounding areas.',
-  },
-  {
-    name: 'Guwahati',
-    state: 'Assam',
-    description: 'Travel options to Assam’s major transport hub.',
-  },
+{
+  name: 'Kolkata',
+  state: 'West Bengal',
+  slug: 'kolkata',
+  description: 'Bus travel to the capital city and surrounding areas.'
+},
+{
+  name: 'Guwahati',
+  state: 'Assam',
+  slug: 'guwahati',
+  description: 'Travel options to Assam’s major transport hub.'
+},
   {
     name: 'Tezpur',
     state: 'Assam',
@@ -200,9 +202,27 @@ export default function BusTicketsPage() {
                 {destination.state}
               </span>
 
-              <h3>{destination.name}</h3>
+              <h3>
+                {destination.slug ? (
+                  <Link
+                    href={`/bus-tickets/${destination.slug}`}
+                    className="bus-destination-title-link"
+                  >
+                    {destination.name}
+                  </Link>
+                ) : (
+                  destination.name
+                )}
+              </h3>
               <p>{destination.description}</p>
-
+                  {destination.slug && (
+                  <Link
+                    href={`/bus-tickets/${destination.slug}`}
+                    className="bus-destination-details-link"
+                  >
+                    View buses and routes <span aria-hidden="true">→</span>
+                  </Link>
+                )}
               <Link
                 href={`/contact?service=bus&destination=${encodeURIComponent(
                   destination.name
@@ -226,7 +246,7 @@ export default function BusTicketsPage() {
           </div>
 
           <Link href="/contact" className="bus-page-btn">
-            Contact TravelGo <span aria-hidden="true">→</span>
+            Contact HillTourism <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>

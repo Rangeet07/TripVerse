@@ -1,0 +1,368 @@
+
+.destination-bus-page {
+  color: #292524;
+  background: #fffbf5;
+  overflow: clip;
+}
+
+.destination-bus-hero {
+  padding: 76px 22px;
+  background: #fff1e4;
+  border-bottom: 1px solid #f5dfca;
+}
+
+.destination-bus-hero-inner {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.destination-bus-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #9a3412;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  line-height: 1.7;
+}
+
+.destination-bus-hero h1 {
+  max-width: 850px;
+  margin: 0 0 20px;
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+}
+
+.destination-bus-hero h1 span {
+  color: #9a3412;
+}
+
+.destination-bus-hero p {
+  max-width: 650px;
+  margin: 0;
+  color: #78716c;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.destination-bus-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 27px;
+}
+
+.destination-bus-btn,
+.destination-bus-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 13px 20px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.destination-bus-btn {
+  color: #fff;
+  background: #9a3412;
+}
+
+.destination-bus-btn:hover {
+  background: #d97706;
+}
+
+.destination-bus-outline-btn {
+  color: #9a3412;
+  background: #fffbf5;
+  border-color: #fed7aa;
+}
+
+.destination-bus-outline-btn:hover {
+  border-color: #d97706;
+}
+
+.destination-bus-content {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 70px 22px;
+}
+
+.destination-bus-heading {
+  max-width: 720px;
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.destination-bus-heading h2 {
+  margin: 0 0 12px;
+  font-size: clamp(27px, 4vw, 39px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.destination-bus-heading > p {
+  margin: 0;
+  color: #78716c;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.destination-bus-route-list {
+  display: grid;
+  gap: 14px;
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.destination-bus-route {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 17px;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #f0e4d8;
+  border-radius: 14px;
+}
+
+.destination-bus-route-number {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: #9a3412;
+  background: #fff0df;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.destination-bus-route-main {
+  min-width: 0;
+}
+
+.destination-bus-route h3 {
+  margin: 3px 0 12px;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.destination-bus-route-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+
+.destination-bus-route-details p {
+  margin: 0;
+  color: #78716c;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.destination-bus-route-details strong {
+  color: #44403c;
+}
+
+.destination-bus-enquire {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  color: #9a3412;
+  background: #fff7ed;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.destination-bus-enquire:hover {
+  color: #fff;
+  background: #9a3412;
+}
+
+.destination-gallery-heading {
+  margin-top: 76px;
+}
+
+.destination-bus-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.destination-bus-gallery figure {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #f0e4d8;
+  border-radius: 13px;
+}
+
+.destination-bus-gallery img {
+  display: block;
+  width: 100%;
+  height: 225px;
+  object-fit: cover;
+  background: #f5e9dc;
+}
+
+.destination-bus-gallery figcaption {
+  padding: 13px 15px;
+  color: #57534e;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.destination-bus-empty {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #f0e4d8;
+  border-radius: 13px;
+  text-align: center;
+}
+
+.destination-bus-empty h3 {
+  margin: 0 0 10px;
+}
+
+.destination-bus-empty p {
+  color: #78716c;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.destination-bus-bottom-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 65px;
+  padding: 30px;
+  background: #fff1e4;
+  border: 1px solid #fed7aa;
+  border-radius: 15px;
+}
+
+.destination-bus-bottom-cta h2 {
+  margin: 0 0 10px;
+  font-size: clamp(21px, 3vw, 28px);
+  line-height: 1.3;
+}
+
+.destination-bus-bottom-cta p {
+  margin: 0;
+  color: #78716c;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.destination-bus-btn-light {
+  flex-shrink: 0;
+}
+
+@media (max-width: 700px) {
+  .destination-bus-hero {
+    padding: 50px 18px;
+  }
+
+  .destination-bus-hero h1 {
+    font-size: clamp(34px, 9vw, 46px);
+    letter-spacing: -1.3px;
+  }
+
+  .destination-bus-hero p {
+    font-size: 14px;
+  }
+
+  .destination-bus-actions {
+    flex-direction: column;
+  }
+
+  .destination-bus-actions a {
+    width: 100%;
+  }
+
+  .destination-bus-content {
+    padding: 50px 16px;
+  }
+
+  .destination-bus-route {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 12px;
+    padding: 17px 14px;
+  }
+
+  .destination-bus-route-number {
+    width: 37px;
+    height: 37px;
+  }
+
+  .destination-bus-route h3 {
+    font-size: 16px;
+  }
+
+  .destination-bus-route-details {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .destination-bus-enquire {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .destination-bus-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .destination-bus-gallery img {
+    height: 145px;
+  }
+
+  .destination-bus-gallery figcaption {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .destination-bus-bottom-cta {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 22px;
+  }
+
+  .destination-bus-btn-light {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .destination-bus-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .destination-bus-gallery img {
+    height: 205px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .destination-bus-btn,
+  .destination-bus-outline-btn {
+    transition: none;
+  }
+}

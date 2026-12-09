@@ -161,6 +161,41 @@
   background: #d97706;
 }
 
+.bus-route-card-link {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bus-route-card-link:focus-visible {
+  outline: 3px solid #d97706;
+  outline-offset: 3px;
+}
+
+.bus-route-card-link .bus-route-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  color: #9a3412;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.bus-route-card-link:hover .bus-route-explore {
+  color: #d97706;
+}
+
+.bus-route-icon-kolkata {
+  color: #9a3412;
+  background: #fff0df;
+}
+
+.bus-route-icon-guwahati {
+  color: #166534;
+  background: #ecfdf3;
+}
+
 @media (max-width: 850px) {
   .bus-route-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

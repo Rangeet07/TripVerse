@@ -29,7 +29,8 @@ export default function TourDetailsClient({
         </h3>
 
         <h2>
-          ${tour.price}
+          Starting From
+          ₹{tour.price}
         </h2>
 
         <p>
@@ -69,7 +70,8 @@ export default function TourDetailsClient({
         <div className="mobile-booking-price">
 
           <h3>
-            ${tour.price}
+            Starting at
+            ₹{tour.price}
           </h3>
 
           <span>
