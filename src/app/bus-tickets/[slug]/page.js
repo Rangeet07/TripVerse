@@ -33,7 +33,7 @@ export default async function DestinationBusPage({ params }) {
           </span>
 
           <h1>
-            Bus Routes from Siliguri to{' '}
+            Travel Partners from Siliguri to{' '}
             <span>{destination.destination}</span>
           </h1>
 
@@ -60,7 +60,7 @@ export default async function DestinationBusPage({ params }) {
       <section className="destination-bus-content">
         <div className="destination-bus-heading">
           <span className="destination-bus-eyebrow">PLAN YOUR JOURNEY</span>
-          <h2>Bus routes to {destination.destination}</h2>
+          <h2>Partner Busses to {destination.destination}</h2>
           <p>
             Check the listed routes and contact our team to confirm
             the details before making travel plans.
