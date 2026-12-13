@@ -149,7 +149,7 @@
 .pagination button:hover{
   transform:translateY(-2px);
 
-  background:#00bcd4;
+  background:#9a3412;
 
   color:white;
 }
@@ -163,7 +163,7 @@
 }
 
 .active-page{
-  background:#00bcd4 !important;
+  background:#9a3412 !important;
 
   color:white;
 }
@@ -203,7 +203,7 @@
 
   border-radius:999px;
 
-  background:#00bcd4;
+  background:#9a3412;
 
   animation:
   loadingAnimation

@@ -96,7 +96,7 @@ export default function Footer() {
           <ul className="footer-links">
             <li><Link href="/contact">Hotel Booking</Link></li>
             <li><Link href="/tours">Package Tours</Link></li>
-            <li><Link href="/contact">Flight Tickets</Link></li>
+            
             <li><Link href="/contact">Car Rental</Link></li>
             <li><Link href="/contact">Bus Tickets</Link></li>
           </ul>

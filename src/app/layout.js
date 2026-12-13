@@ -12,16 +12,40 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+  // metadataBase: new URL('https://YOUR-DOMAIN.com'),
+
   title: {
-    default: "HillTourism | Tours, Travel & Bus Tickets",
-    template: "%s | HillTourism",
+    default: 'Hill Tourism | Tours, Bus Tickets & Travel Services',
+    template: '%s | Hill Tourism',
   },
+
   description:
-    "Explore tour packages, destinations, hotel bookings and bus ticket enquiries from Siliguri with TravelGo.",
+    'Explore tour packages, bus tickets, hotel bookings and travel services from Siliguri with Hill Tourism.',
+
+  applicationName: 'Hill Tourism',
+
+  openGraph: {
+    type: 'website',
+    siteName: 'Hill Tourism',
+    title: 'Hill Tourism | Travel Services from Siliguri',
+    description:
+      'Discover tours, destinations and bus ticket options from Siliguri.',
+    url: '/',
+    images: ['/images/hill-tourism-og.jpg'],
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
 };
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} `}>
+    <html lang="en-IN" className={`${geistSans.variable} ${geistMono.variable} `}>
       <body>{children}</body>
     </html>
   );
