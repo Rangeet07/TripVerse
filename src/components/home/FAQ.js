@@ -39,7 +39,7 @@ const faqs = [
       'Visit our Tours page, choose your preferred package and click the Book button. Submit your details through the booking form to send your enquiry.'
   },
   {
-    question: 'Can I book flight tickets and car rentals?',
+    question: 'Can I book bus tickets and car rentals?',
     answer:
       'Yes. Contact our team with your travel dates, route or destination and requirements so we can help with your flight or car rental enquiry.'
   },
@@ -146,7 +146,7 @@ export default function FAQ() {
             <div className="faq-contact-divider" />
 
             <p className="faq-contact-small">
-              Tours · Hotels · Flights · Cars · Bus Tickets
+              Tours · Hotels · Cars · Bus Tickets
             </p>
           </aside>
 
