@@ -312,7 +312,7 @@ your travel enquiry and contact you.
                 </button>
 
                 <p className="quote-privacy">
-                  By submitting, you agree that TravelGo may contact you
+                  By submitting, you agree that HillTourism may contact you
                   about this enquiry.
                 </p>
               </form>

@@ -115,7 +115,7 @@ export default function Hero() {
             </h1>
 
             <p className="hero-description">
-              From unforgettable holidays to hotel stays, flights,
+              From unforgettable holidays to hotel stays,
               car rentals and bus tickets — plan your next journey
               with Hill Tourism.
             </p>
