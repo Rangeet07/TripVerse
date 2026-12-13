@@ -5,6 +5,55 @@ import FreeQuote from '@/models/FreeQuote'
 
 export const runtime = 'nodejs'
 
+const COMMON_EMAIL_PROVIDERS = [
+  'gmail.com',
+  'googlemail.com',
+  'outlook.com',
+  'hotmail.com',
+  'live.com',
+  'msn.com',
+  'yahoo.com',
+  'yahoo.co.in',
+  'icloud.com',
+  'me.com',
+  'mac.com',
+  'proton.me',
+  'protonmail.com',
+  'zoho.com',
+  'rediffmail.com',
+]
+
+function validateEmail(value) {
+  const email = value.trim().toLowerCase()
+
+  if (!email || email.length > 254) {
+    return 'Please enter a valid email address.'
+  }
+
+  const emailPattern =
+    /^[a-z0-9](?:[a-z0-9.!#$%&'*+/=?^_`{|}~-]*[a-z0-9])?@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i
+
+  if (!emailPattern.test(email)) {
+    return 'Please enter a valid email address.'
+  }
+
+  const [localPart, domain] = email.split('@')
+
+  if (
+    localPart.length > 64 ||
+    localPart.includes('..') ||
+    domain.split('.').some((part) => part.length > 63)
+  ) {
+    return 'Please enter a valid email address.'
+  }
+
+  if (!COMMON_EMAIL_PROVIDERS.includes(domain)) {
+    return 'Please use a supported email provider, such as Gmail or Outlook.'
+  }
+
+  return ''
+}
+
 export async function POST(request) {
   try {
     let body
@@ -40,15 +89,14 @@ export async function POST(request) {
       )
     }
 
-    if (
-      email.length > 254 ||
-      (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-    ) {
-      return NextResponse.json(
-        { message: 'Please provide a valid email address.' },
-        { status: 400 }
-      )
-    }
+      const emailError = validateEmail(email)
+
+      if (emailError) {
+        return NextResponse.json(
+          { message: emailError },
+          { status: 400 }
+        )
+      }
 
     if (!destination || destination.length > 150) {
       return NextResponse.json(

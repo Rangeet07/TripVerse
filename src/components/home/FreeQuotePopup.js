@@ -6,6 +6,56 @@ import { FaTimes, FaMapMarkerAlt, FaCheckCircle } from 'react-icons/fa'
 import './FreeQuotePopup.css'
 import Button from '../shared/Button'
 
+const COMMON_EMAIL_PROVIDERS = [
+  'gmail.com',
+  'googlemail.com',
+  'outlook.com',
+  'hotmail.com',
+  'live.com',
+  'msn.com',
+  'yahoo.com',
+  'yahoo.co.in',
+  'icloud.com',
+  'me.com',
+  'mac.com',
+  'proton.me',
+  'protonmail.com',
+  'zoho.com',
+  'rediffmail.com',
+]
+
+function validateEmail(value) {
+  const email = value.trim().toLowerCase()
+
+  // Basic email format and length checks
+  if (email.length > 254 || email.length === 0) {
+    return 'Please enter a valid email address.'
+  }
+
+  const emailPattern =
+    /^[a-z0-9](?:[a-z0-9.!#$%&'*+/=?^_`{|}~-]*[a-z0-9])?@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i
+
+  if (!emailPattern.test(email)) {
+    return 'Please enter a valid email address.'
+  }
+
+  const [localPart, domain] = email.split('@')
+
+  if (
+    localPart.length > 64 ||
+    localPart.includes('..') ||
+    domain.split('.').some((part) => part.length > 63)
+  ) {
+    return 'Please enter a valid email address.'
+  }
+
+  // Require a recognized common provider.
+  if (!COMMON_EMAIL_PROVIDERS.includes(domain)) {
+    return 'Please use a supported email provider, such as Gmail or Outlook.'
+  }
+
+  return ''
+}
 export default function FreeQuotePopup({ destinations = [] }) {
   const [isOpen, setIsOpen] = useState(false)
   const [destination, setDestination] = useState('')
@@ -60,49 +110,67 @@ export default function FreeQuotePopup({ destinations = [] }) {
     if (status !== 'submitting') setIsOpen(false)
   }
 
-  const updateField = (event) => {
-    const { name, value } = event.target
-    setForm((previous) => ({ ...previous, [name]: value }))
+const updateField = (event) => {
+  const { name, value } = event.target
+
+  setForm((previous) => ({
+    ...previous,
+    [name]: value,
+  }))
+
+  if (name === 'email') {
+    setError('')
   }
+}
 
   const selectedDestination =
     destination === '__custom__'
       ? customDestination.trim()
       : destination
 
-  const handleSubmit = async (event) => {
-    event.preventDefault()
-    setError('')
+ const handleSubmit = async (event) => {
+  event.preventDefault()
+  setError('')
 
-    if (!selectedDestination.trim()) {
-      setError('Please select or enter your destination.')
-      return
-    }
-
-    setStatus('submitting')
-
-    try {
-      const response = await fetch('/api/free-quote', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...form,
-          destination: selectedDestination
-        })
-      })
-
-      const data = await response.json()
-
-      if (!response.ok) {
-        throw new Error(data.message || 'Unable to submit your request.')
-      }
-
-      setStatus('success')
-    } catch (err) {
-      setError(err.message || 'Something went wrong. Please try again.')
-      setStatus('idle')
-    }
+  if (!selectedDestination.trim()) {
+    setError('Please select or enter your destination.')
+    return
   }
+
+  const emailError = validateEmail(form.email)
+
+  if (emailError) {
+    setError(emailError)
+    return
+  }
+
+  setStatus('submitting')
+
+  try {
+    const response = await fetch('/api/free-quote', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ...form,
+        name: form.name.trim(),
+        phone: form.phone.trim(),
+        email: form.email.trim().toLowerCase(),
+        destination: selectedDestination,
+      }),
+    })
+
+    const data = await response.json()
+
+    if (!response.ok) {
+      throw new Error(data.message || 'Unable to submit your request.')
+    }
+
+    setStatus('success')
+  } catch (err) {
+    setError(err.message || 'Something went wrong. Please try again.')
+    setStatus('idle')
+  }
+}
 
   if (!isOpen) return null
 
@@ -206,16 +274,22 @@ your travel enquiry and contact you.
 
                   <div className="quote-field">
                     <label htmlFor="quote-email">Email</label>
-                    <input
-                      id="quote-email"
-                      name="email"
-                      type="email"
-                      value={form.email}
-                      onChange={updateField}
-                      placeholder="you@example.com"
-                      autoComplete="email"
-                      maxLength={254}
-                    />
+                      <input
+                        id="quote-email"
+                        name="email"
+                        type="email"
+                        value={form.email}
+                        onChange={updateField}
+                        onBlur={() => {
+                          if (form.email.trim()) {
+                            setError(validateEmail(form.email))
+                          }
+                        }}
+                        placeholder="you@gmail.com"
+                        autoComplete="email"
+                        maxLength={254}
+                        required
+                      />
                   </div>
                 </div>
 
