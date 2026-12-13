@@ -10,7 +10,6 @@ import {
   FaSearch,
   FaHotel,
   FaSuitcaseRolling,
-  FaPlane,
   FaCar,
   FaBus,
   FaArrowRight
@@ -23,7 +22,8 @@ const services = [
   { label: 'Car Rental', icon: FaCar },
   { label: 'Bus Tickets', icon: FaBus, href: '/bus-tickets' }
 ]
-export default function Hero() {
+
+export default function Hero({ onContactClick }) {
   const router = useRouter()
 
   const [search, setSearch] = useState('')
@@ -102,7 +102,6 @@ export default function Hero() {
       <section className="hero">
         <div className="hero-overlay">
           <div className="hero-content">
-
             <div className="hero-badge">
               <FaMapMarkerAlt />
               <span>Your Journey Starts Here</span>
@@ -120,32 +119,36 @@ export default function Hero() {
               with Hill Tourism.
             </p>
 
-          <div className="hero-services">
-            {services.map(({ label, icon: Icon, href }) => {
-              const content = (
-                <>
-                  <Icon aria-hidden="true" />
-                  <span>{label}</span>
-                </>
-              )
+            <div className="hero-services">
+              {services.map(({ label, icon: Icon, href }) => {
+                const content = (
+                  <>
+                    <Icon aria-hidden="true" />
+                    <span>{label}</span>
+                  </>
+                )
 
-              return href ? (
-                <Link
-                  href={href}
-                  className="hero-service"
-                  key={label}
-                >
-                  {content}
-                </Link>
-              ) : (
-                <div className="hero-service" key={label}>
-                  {content}
-                </div>
-              )
-            })}
-          </div>
+                return href ? (
+                  <Link
+                    href={href}
+                    className="hero-service"
+                    key={label}
+                  >
+                    {content}
+                  </Link>
+                ) : (
+                  <div className="hero-service" key={label}>
+                    {content}
+                  </div>
+                )
+              })}
+            </div>
 
-            <form className="hero-search-wrapper" ref={searchRef} onSubmit={handleSearch}>
+            <form
+              className="hero-search-wrapper"
+              ref={searchRef}
+              onSubmit={handleSearch}
+            >
               <div className="hero-search">
                 <FaSearch className="hero-search-leading-icon" />
 
@@ -161,9 +164,12 @@ export default function Hero() {
                   }}
                 />
 
-                <button className="search-btn" type="submit" aria-label="Search tours">
+                <button
+                  className="search-btn"
+                  type="submit"
+                  aria-label="Search tours"
+                >
                   <FaSearch />
-                  
                 </button>
               </div>
 
@@ -210,13 +216,17 @@ export default function Hero() {
 
             <div className="hero-buttons">
               <Link href="/tours" className="hero-primary-link">
-                <Button text="Explore Packages" type='secondary'/>
+                <Button text="Explore Packages" type="secondary" />
               </Link>
 
-              <Link href="/contact" className="hero-secondary-link">
+              <button
+                type="button"
+                className="hero-secondary-link"
+                onClick={onContactClick}
+              >
                 <span>Contact Us</span>
                 <FaArrowRight />
-              </Link>
+              </button>
             </div>
 
             <div className="hero-bus-route">
@@ -232,7 +242,6 @@ export default function Hero() {
                 </span>
               </div>
             </div>
-
           </div>
         </div>
       </section>

@@ -56,8 +56,18 @@ function validateEmail(value) {
 
   return ''
 }
-export default function FreeQuotePopup({ destinations = [] }) {
+export default function FreeQuotePopup({
+  destinations = [],
+  open = false,
+  onClose
+}) {
   const [isOpen, setIsOpen] = useState(false)
+
+  useEffect(() => {
+    if (open) {
+      setIsOpen(true)
+    }
+  }, [open])
   const [destination, setDestination] = useState('')
   const [customDestination, setCustomDestination] = useState('')
   const [status, setStatus] = useState('idle')
@@ -71,7 +81,11 @@ export default function FreeQuotePopup({ destinations = [] }) {
     travelDate: '',
     message: ''
   })
-
+  useEffect(() => {
+  if (open) {
+    setIsOpen(true)
+  }
+}, [open])
   useEffect(() => {
     const key = 'travelgo-free-quote-seen'
 
@@ -106,10 +120,12 @@ export default function FreeQuotePopup({ destinations = [] }) {
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [isOpen, status])
 
-  const closePopup = () => {
-    if (status !== 'submitting') setIsOpen(false)
+const closePopup = () => {
+  if (status !== 'submitting') {
+    setIsOpen(false)
+    onClose?.()
   }
-
+}
 const updateField = (event) => {
   const { name, value } = event.target
 
@@ -379,6 +395,7 @@ your travel enquiry and contact you.
                   type="submit"
                   className="quote-submit"
                   disabled={status === 'submitting'}
+                 
                 >
                   {status === 'submitting'
                     ? 'Sending request...'
