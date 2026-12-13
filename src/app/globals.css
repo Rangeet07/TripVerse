@@ -21,8 +21,8 @@ body{
   background:#f8f9fa;
   color:#222;
   letter-spacing:-0.2px;
-
-   padding-top:72px;
+/* 
+   padding-top:72px; */
 }
 h1,h2,h3,h4,h5{
   letter-spacing:-1px;
