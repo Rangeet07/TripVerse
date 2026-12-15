@@ -1,5 +1,5 @@
 export default function sitemap() {
-//   const baseUrl = 'https://YOUR-DOMAIN.com';
+  const baseUrl = 'https://hill-tourism-slg.vercel.app/';
 
   const pages = [
     '',
