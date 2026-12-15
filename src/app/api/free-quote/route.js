@@ -2,6 +2,9 @@
 import { NextResponse } from 'next/server'
 import connectDB from '@/lib/mongodb'
 import FreeQuote from '@/models/FreeQuote'
+import mongoose from 'mongoose'
+
+
 
 export const runtime = 'nodejs'
 
@@ -177,6 +180,47 @@ export async function POST(request) {
 
     return NextResponse.json(
       { message: 'Unable to submit your request right now. Please try again.' },
+      { status: 500 }
+    )
+  }
+}
+
+
+// Keep your existing imports and POST function.
+// Add this DELETE handler to the same route.js file.
+
+export async function DELETE(request) {
+  try {
+    const { searchParams } = new URL(request.url)
+    const id = searchParams.get('id')
+
+    if (!id || !mongoose.Types.ObjectId.isValid(id)) {
+      return NextResponse.json(
+        { success: false, message: 'Invalid enquiry ID.' },
+        { status: 400 }
+      )
+    }
+
+    await connectDB()
+
+    const deletedQuote = await FreeQuote.findByIdAndDelete(id)
+
+    if (!deletedQuote) {
+      return NextResponse.json(
+        { success: false, message: 'Enquiry not found.' },
+        { status: 404 }
+      )
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: 'Free quote enquiry deleted successfully.'
+    })
+  } catch (error) {
+    console.error('Delete free quote failed:', error)
+
+    return NextResponse.json(
+      { success: false, message: 'Unable to delete this enquiry.' },
       { status: 500 }
     )
   }

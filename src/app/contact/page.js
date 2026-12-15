@@ -5,6 +5,15 @@ import Footer from '@/components/layout/Footer';
 import PageBanner from '@/components/shared/PageBanner';
 import './contact.css';
 
+export const metadata = {
+  title: 'Contact Hill Tourism in Siliguri | Hill Tourism',
+  description:
+    'Contact to Enquire about tour packages, bus tickets, car rental  from Siliguri to Sikkim, Nepal, Bhutan, Guwahati, Shillong and other destinations. Confirm operators, fares and schedules with Hill Tourism.',
+  alternates: {
+    canonical: '/contact',
+  },
+};
+
 const contactDetails = [
   {
     icon: '☎',

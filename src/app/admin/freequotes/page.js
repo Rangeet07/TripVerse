@@ -4,9 +4,11 @@ export const dynamic = 'force-dynamic'
 import connectDB from '@/lib/mongodb'
 import FreeQuote from '@/models/FreeQuote'
 import './FreeQuotes.css'
+import DeleteFreeQuoteButton from '../DeleteFreeQuoteButton'
 
 export default async function AdminFreeQuotesPage() {
   await connectDB()
+
 
   const quotes = await FreeQuote.find()
     .sort({ createdAt: -1 })
@@ -142,20 +144,26 @@ export default async function AdminFreeQuotesPage() {
                 </div>
               )}
 
-              <div className="freequote-footer">
-                <span>
-                  Enquiry ID: {quote._id.slice(-8)}
-                </span>
 
-                <a
-                  className="freequote-contact"
-                  href={`https://wa.me/${quote.phone.replace(/\D/g, '')}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Contact Customer ↗
-                </a>
-              </div>
+          <div className="freequote-footer">
+            <span>
+              Enquiry ID: {quote._id.slice(-8)}
+            </span>
+
+            <div className="freequote-actions">
+              <a
+                className="freequote-contact"
+                href={`https://wa.me/${quote.phone.replace(/\D/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Contact Customer ↗
+              </a>
+
+              <DeleteFreeQuoteButton id={quote._id} />
+            </div>
+          </div>
+
             </article>
           ))}
         </div>

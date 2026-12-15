@@ -6,7 +6,7 @@ import Footer from '@/components/layout/Footer';
 
 
 export const metadata = {
-  title: 'Bus Tickets from Siliguri',
+  title: 'Bus Tickets from Siliguri | Hill Tourism',
   description:
     'Enquire about bus services from Siliguri to Kolkata, Guwahati, Shillong and other destinations. Confirm operators, fares and schedules with Hill Tourism.',
   alternates: {
