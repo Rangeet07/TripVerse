@@ -1,4 +1,4 @@
-
+import Image from 'next/image'
 import Link from 'next/link'
 import {
   FaFacebookF,
@@ -22,16 +22,25 @@ export default function Footer() {
 
         {/* Brand */}
         <div className="footer-section footer-brand">
+          <Link
+              href="/"
+              className="footer-logo"
+              aria-label="Hill Tourism home"
+            >
+              <Image
+                src="/hilltourism-logo.webp"
+                alt="Hill Tourism"
+                width={200}
+                height={90}
+                className="footer-logo-image"
+              />
+            </Link>
 
-          <Link href="/" className="footer-logo">
-            Hill<span>Tourism</span>
-          </Link>
-
-          <p className="footer-brand-description">
-            Your trusted travel partner for tour packages,
-            hotel bookings, flights, car rentals and bus tickets.
-            Let us help make your next journey memorable.
-          </p>
+            <p className="footer-brand-description">
+              Your trusted travel partner for tour packages,
+              hotel bookings, flights, car rentals and bus tickets.
+              Let us help make your next journey memorable.
+            </p>
 
           <div className="footer-socials">
             <a

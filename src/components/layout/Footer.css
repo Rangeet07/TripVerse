@@ -29,18 +29,34 @@
 
 /* Brand */
 
+
+/* Brand logo */
+
 .footer-logo {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  max-width: 100%;
   margin-bottom: 16px;
-  color: #102a43;
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -1px;
   text-decoration: none;
+  line-height: 1;
 }
 
-.footer-logo span {
-  color: #9a3412;
+.footer-logo-image {
+  display: block;
+  width: 180px;
+  height: 82px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* Mobile logo sizing */
+
+@media (max-width: 600px) {
+  .footer-logo-image {
+    width: 160px;
+    height: 74px;
+  }
 }
 
 .footer-brand-description {
