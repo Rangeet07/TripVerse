@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  // metadataBase: new URL('https://YOUR-DOMAIN.com'),
+  metadataBase: new URL('https://hill-tourism-slg.vercel.app/'),
 
   title: {
     default: 'Hill Tourism | Tours, Bus Tickets & Travel Services',
