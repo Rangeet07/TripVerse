@@ -81,12 +81,15 @@ export default function Navbar() {
 
       <div className="navbar-container">
 
-        <Link
-          href="/"
-          className="logo"
-        >
-          Hill<span>Tourism</span>
-        </Link>
+
+      <Link href="/" className="logo" aria-label="Hill Tourism home">
+        <img
+          src="/hilltourism-logo.webp"
+          alt="Hill Tourism"
+          className="navbar-logo"
+        />
+      </Link>
+
 
         {/* DESKTOP LINKS */}
 
