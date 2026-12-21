@@ -1105,3 +1105,48 @@ isolation: isolate;
   outline: 2px solid #ffb15c;
   outline-offset: 3px;
 }
+
+/* Clickable indicators for Package Tours and Bus Tickets only */
+.hero-service-clickable {
+  position: relative;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Small arrow to indicate navigation */
+.hero-service-arrow {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 12px;
+  opacity: 0.85;
+  transition: transform 0.2s ease;
+}
+
+/* Desktop and mobile hover feedback */
+.hero-service-clickable:hover {
+  border-color: #ffb15c;
+  background-color: rgba(255, 177, 92, 0.18);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.hero-service-clickable:hover .hero-service-arrow {
+  transform: translateX(3px);
+}
+
+/* Keyboard accessibility */
+.hero-service-clickable:focus-visible {
+  outline: 2px solid #ffb15c;
+  outline-offset: 3px;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .hero-service-clickable,
+  .hero-service-arrow {
+    transition: none;
+  }
+}

@@ -128,15 +128,17 @@ export default function Hero({ onContactClick }) {
                   </>
                 )
 
-                return href ? (
-                  <Link
-                    href={href}
-                    className="hero-service"
-                    key={label}
-                  >
-                    {content}
-                  </Link>
-                ) : (
+                  return href ? (
+                    <Link
+                      href={href}
+                      className="hero-service hero-service-clickable"
+                      key={label}
+                      aria-label={`Explore ${label}`}
+                    >
+                      {content}
+                      <FaArrowRight className="hero-service-arrow" />
+                    </Link>
+                  ) : (
                   <div className="hero-service" key={label}>
                     {content}
                   </div>
