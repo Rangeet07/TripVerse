@@ -303,7 +303,7 @@ export default function Navbar() {
             }
             onClick={()=>setMenuOpen(false)}
           >
-            Tours
+            Contact
           </Link>
 
   
