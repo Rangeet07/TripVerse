@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react'
 
 import {
   FaBars,
-  FaTimes
+  FaTimes,
+  FaChevronDown
 } from 'react-icons/fa'
 
 import Link from 'next/link'
@@ -15,6 +16,7 @@ export default function Navbar() {
 
   const [menuOpen,setMenuOpen]
   = useState(false)
+  const [busMenuOpen, setBusMenuOpen] = useState(false)
   const [scrolled,setScrolled]
   = useState(false)
   const pathname = usePathname()
@@ -133,18 +135,48 @@ export default function Navbar() {
               Destinations
             </Link>
           </li>
-          <li>
-            <Link
-              href="/bus-tickets"
-              className={
-                pathname.startsWith('/bus-tickets')
-                  ? 'nav-active'
-                  : ''
-              }
-            >
-              Bus Tickets
-            </Link>
+
+          <li className="nav-dropdown">
+            <div className="nav-dropdown-trigger">
+              <Link
+                href="/bus-tickets"
+                className={
+                  pathname.startsWith('/bus-tickets')
+                    ? 'nav-active'
+                    : ''
+                }
+              >
+                Bus Tickets
+              </Link>
+
+              <button
+                type="button"
+                className="nav-dropdown-arrow"
+                aria-label="Toggle bus ticket destinations"
+                aria-expanded={busMenuOpen}
+                onClick={() => setBusMenuOpen(!busMenuOpen)}
+              >
+                <FaChevronDown />
+              </button>
+            </div>
+
+            <div className={`nav-dropdown-menu ${busMenuOpen ? 'dropdown-open' : ''}`}>
+              <Link
+                href="/bus-tickets/kolkata"
+                onClick={() => setBusMenuOpen(false)}
+              >
+                Siliguri to Kolkata
+              </Link>
+
+              <Link
+                href="/bus-tickets/guwahati"
+                onClick={() => setBusMenuOpen(false)}
+              >
+                Siliguri to Guwahati
+              </Link>
+            </div>
           </li>
+
 
           <li>
             <Link
@@ -271,17 +303,61 @@ export default function Navbar() {
           Destinations
         </Link>
 
-                  <Link
+
+        <div className="mobile-bus-menu">
+          <div className="mobile-bus-menu-row">
+            <Link
               href="/bus-tickets"
               className={
-                pathname.startsWith('/bus-tickets')
-                  ? 'mobile-active'
-                  : ''
+                pathname === '/bus-tickets' ? 'mobile-active' : ''
               }
-               onClick={()=>setMenuOpen(false)}
+              onClick={() => setMenuOpen(false)}
             >
               Bus Tickets
             </Link>
+
+            <button
+              type="button"
+              className="mobile-bus-arrow"
+              aria-label="Toggle bus ticket destinations"
+              aria-expanded={busMenuOpen}
+              onClick={() => setBusMenuOpen(!busMenuOpen)}
+            >
+              <FaChevronDown
+                className={busMenuOpen ? 'arrow-rotated' : ''}
+              />
+            </button>
+          </div>
+
+          <div className={`mobile-bus-submenu ${busMenuOpen ? 'submenu-open' : ''}`}>
+            <Link
+              href="/bus-tickets/kolkata"
+              className={
+                pathname === '/bus-tickets/kolkata' ? 'mobile-active' : ''
+              }
+              onClick={() => {
+                setMenuOpen(false)
+                setBusMenuOpen(false)
+              }}
+            >
+              Siliguri to Kolkata
+            </Link>
+
+            <Link
+              href="/bus-tickets/guwahati"
+              className={
+                pathname === '/bus-tickets/guwahati' ? 'mobile-active' : ''
+              }
+              onClick={() => {
+                setMenuOpen(false)
+                setBusMenuOpen(false)
+              }}
+            >
+              Siliguri to Guwahati
+            </Link>
+          </div>
+        </div>
+
 
           <Link
             href="/about"
