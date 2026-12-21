@@ -242,7 +242,7 @@
 
   border-radius:999px;
 
-  background:#00b894;
+  background:#9a3412;
 
   color:white;
 
@@ -431,6 +431,7 @@
 
 .nav-dropdown {
   position: relative;
+  z-index: 1100000;
 }
 
 .nav-dropdown-trigger {

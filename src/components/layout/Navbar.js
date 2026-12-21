@@ -206,9 +206,9 @@ export default function Navbar() {
 
         </ul>
 
-        <button className="nav-btn">
+        {/* <button className="nav-btn">
           Login
-        </button>
+        </button> */}
 
         {/* MOBILE ICON */}
 
